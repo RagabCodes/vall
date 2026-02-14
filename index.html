@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فلانتين سعيد</title>
+  <!-- FontAwesome للقلوب والأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: خط عربي حديث -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffb6c1 0%, #ff4d6d 100%);
+      font-family: 'Cairo', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* طبقة القلوب العائمة */
+    .floating-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.7);
+      animation: floatUp 6s infinite ease-in;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.3);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* المحتوى الرئيسي */
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      text-shadow: 0 0 20px rgba(255, 20, 80, 0.5);
+      z-index: 20;
+      width: 90%;
+      max-width: 600px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    /* القلب الكبير النابض */
+    .heart-big {
+      font-size: 120px;
+      color: #fff0f3;
+      cursor: pointer;
+      animation: beat 1.2s infinite;
+      margin-bottom: 15px;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .heart-big:hover {
+      transform: scale(1.1);
+      color: #ffe3e8;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.3); color: #ffe6eb; }
+      50% { transform: scale(1.1); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 10px 0;
+      font-family: 'Pacifico', cursive;
+      letter-spacing: 2px;
+    }
+
+    h1 span {
+      font-family: 'Cairo', sans-serif;
+      display: block;
+      font-size: 2rem;
+      margin-top: 5px;
+    }
+
+    p {
+      font-size: 1.6rem;
+      margin: 15px 0 10px;
+      font-weight: 400;
+    }
+
+    .message {
+      font-size: 1.8rem;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 15px 25px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 20px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.4s ease;
+      border: 2px dashed white;
+      font-weight: 700;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* نبضات صغيرة حول النص */
+    .small-hearts i {
+      font-size: 30px;
+      margin: 0 10px;
+      color: #ffccd5;
+      animation: tinyBeat 2s infinite;
+    }
+
+    @keyframes tinyBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); color: #ffe6eb; }
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* تكيف للشاشات الصغيرة */
+    @media (max-width: 500px) {
+      h1 { font-size: 2.2rem; }
+      h1 span { font-size: 1.5rem; }
+      p { font-size: 1.3rem; }
+      .heart-big { font-size: 90px; }
+      .message { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القلوب العائمة (تُضاف عبر JS) -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- المحتوى الأساسي -->
+  <div class="content">
+    <i class="fas fa-heart heart-big" id="bigHeart"></i>
+    
+    <h1>
+      Happy Valentine's
+      <span>عيد حب سعيد</span>
+    </h1>
+
+    <p>✨ انتي افضل ما ف الحياة يا بطتي ✨</p>
+
+    <!-- قلوب صغيرة متحركة -->
+    <div class="small-hearts">
+      <i class="fas fa-heart"></i>
+      <i class="fas fa-heart"></i>
+      <i class="fas fa-heart"></i>
+    </div>
+
+    <!-- الرسالة المخفية التي تظهر عند النقر -->
+    <div class="message" id="secretMessage">
+      💖 أحبك 💖
+    </div>
+
+    <footer>
+      <i class="fas fa-heart"></i> مع حبي <i class="fas fa-heart"></i>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // إنشاء القلوب العائمة عند تحميل الصفحة
+      const heartsContainer = document.getElementById('floatingHearts');
+      const heartCount = 25; // عدد القلوب
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('i');
+        heart.classList.add('fas', 'fa-heart', 'heart');
+
+        // خصائص عشوائية: حجم، موضع أيسر، مدة حركة، تأخير، شفافية
+        const size = Math.floor(Math.random() * 40) + 15; // 15–55px
+        const left = Math.random() * 100; // %
+        const animDuration = (Math.random() * 5 + 4).toFixed(2); // 4–9 ثوان
+        const animDelay = (Math.random() * 5).toFixed(2); // 0–5 ثوان
+        const opacity = Math.random() * 0.5 + 0.3; // 0.3–0.8
+
+        heart.style.fontSize = size + 'px';
+        heart.style.left = left + '%';
+        heart.style.animationDuration = animDuration + 's';
+        heart.style.animationDelay = animDelay + 's';
+        heart.style.opacity = opacity;
+        
+        // ألوان متنوعة ضمن تدرجات الأحمر والوردي
+        const colors = ['#ffe9f0', '#ffd9e2', '#ffc1cc', '#ffb3c6', '#ff9eb5', '#ff8da1'];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+        heartsContainer.appendChild(heart);
+      }
+
+      // تفاعل النقر على القلب الكبير
+      const bigHeart = document.getElementById('bigHeart');
+      const secretMsg = document.getElementById('secretMessage');
+
+      bigHeart.addEventListener('click', function() {
+        secretMsg.classList.toggle('show');
+        
+        // اختياري: تغيير بسيط في الخلفية عند النقر (تفتيح مؤقت)
+        document.body.style.transition = 'background 0.5s';
+        document.body.style.background = 'linear-gradient(145deg, #ff9eb5, #ff3355)';
+        setTimeout(() => {
+          document.body.style.background = 'linear-gradient(145deg, #ffb6c1 0%, #ff4d6d 100%)';
+        }, 300);
+      });
+
+      // لمسة إضافية: عند المرور بالماوس على العنوان يتغير لون بعض القلوب الصغيرة
+      const smallHearts = document.querySelectorAll('.small-hearts i');
+      bigHeart.addEventListener('mouseenter', () => {
+        smallHearts.forEach(heart => {
+          heart.style.color = '#ffeef2';
+        });
+      });
+      bigHeart.addEventListener('mouseleave', () => {
+        smallHearts.forEach(heart => {
+          heart.style.color = '#ffccd5';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
